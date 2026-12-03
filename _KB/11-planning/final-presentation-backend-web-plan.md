@@ -292,7 +292,7 @@ Critérios Backend/Web a validar:
 | 09 Offline-first | Pendente de runtime | Cache, fila e reidratação implementados; falta fechar/reabrir no Android |
 | 10 Reconexão/sync | Pendente de runtime | Push idempotente e retry implementados; falta validar com rede alternada |
 | 11 Revisão Web | Sim | Playwright SUPERVISOR |
-| 12 Estado no APK | Não | Mobile fora do escopo |
+| 12 Estado no APK | Pendente de runtime | Depende de APK instalado e execução Android |
 
 ## Critérios finais de conclusão
 

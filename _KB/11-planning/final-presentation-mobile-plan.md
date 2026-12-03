@@ -53,7 +53,7 @@ persistência local após fechamento e sincronização sem duplicação.
 
 ## Evidência de código e automação
 
-- `mobile/src/offline/device.ts`: identidade persistente do aparelho.
+- `mobile/src/offline/session.ts` e `mobile/src/offline/SyncContext.tsx`: identidade persistente do aparelho.
 - `mobile/src/offline/queue.ts`: fila persistente, status `pending/error/conflict` e retry.
 - `mobile/src/offline/SyncContext.tsx`: push idempotente para o contrato `/mobile/sync`.
 - `mobile/src/api/endpoints.ts`: contrato de sync e upload idempotente de evidência.
@@ -84,10 +84,12 @@ persistência em runtime, câmera ou reconexão.
 - O primeiro build EAS falhou no Gradle porque `expo-modules-core@57.0.14` compilou contra
   `react-native-worklets@0.12.2`; as dependências foram alinhadas pelo Expo SDK 57 para
   `react-native-reanimated@4.5.1` e `react-native-worklets@0.10.1`.
-- O perfil EAS `preview` foi configurado como APK interno e recebe
-  `EXPO_PUBLIC_API_URL=http://54.157.233.233/api/v1`.
+- O perfil EAS `preview` está configurado como APK interno e recebe
+  `EXPO_PUBLIC_API_URL=http://3.215.97.96:8080/api/v1`, conforme a configuração publicada do
+  aplicativo. A URL precisa ser atualizada se a EC2 de produção for substituída.
 - A nova build, ID `a47a34bc-eada-4547-a5b1-793ce426d44c`, foi enviada ao EAS e permanece em
   processamento.
-- A API pública da EC2 (`54.157.233.233`) não respondeu em HTTP e SSH na porta 22 expirou. O
+- As APIs públicas observadas (`3.215.97.96` e `54.157.233.233`) não responderam em HTTP e SSH
+  na porta 22 expirou. O
   console AWS/CLI também negou `ec2:DescribeInstances` e `ssm:StartSession`; portanto, produção e
   execução no dispositivo ainda não podem ser declaradas concluídas até liberar as portas/regras.
