@@ -93,3 +93,6 @@ persistência em runtime, câmera ou reconexão.
   na porta 22 expirou. O
   console AWS/CLI também negou `ec2:DescribeInstances` e `ssm:StartSession`; portanto, produção e
   execução no dispositivo ainda não podem ser declaradas concluídas até liberar as portas/regras.
+
+- A build EAS `a47a34bc-eada-4547-a5b1-793ce426d44c` ainda estava `IN_PROGRESS` na última consulta;
+  enquanto não houver artefato baixável, não há evidência de APK instalado.

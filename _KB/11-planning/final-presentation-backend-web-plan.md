@@ -354,4 +354,14 @@ Uma primeira execução E2E usou um container API antigo e falhou porque ainda e
 
 ### Estado da entrega
 
-O plano e as implementações Backend/Web estão prontos para validação independente. APK, câmera, offline-first e sincronização continuam deliberadamente fora desta rodada e não devem ser marcados como demonstrados nos critérios oficiais.
+O plano e as implementações Backend/Web estão prontos para validação independente. APK, câmera,
+offline-first e sincronização estão documentados no plano mobile complementar, mas não devem ser
+marcados como demonstrados nos critérios oficiais enquanto não houver APK instalado e execução
+Android observável.
+
+## Registro pós-publicação — 03/12/2026
+
+- API CI do commit `ade83d4`: **PASS** — [workflow 47025419661](https://github.com/Project-FielOps/API/actions/runs/47025419661).
+- CI Web do commit `67d9e97`: **PASS** — [workflow 47025419296](https://github.com/Project-FielOps/interface-administrativa/actions/runs/47025419296).
+- Deploy da API e deploy Web: **BLOQUEADOS por SSH**, ambos com `dial tcp ...:22: i/o timeout` — [API](https://github.com/Project-FielOps/API/actions/runs/47025419664) e [Web](https://github.com/Project-FielOps/interface-administrativa/actions/runs/47025419260).
+- O bloqueio é de acesso à EC2/security group/rota, portanto não foi declarado que a produção foi atualizada.
